@@ -133,7 +133,7 @@ jobs:
             HAMCLOCK_RESOLUTION=${{ matrix.resolution }}
           cache-from: type=gha,scope=build-${{ matrix.resolution }}
           cache-to: type=gha,mode=max,scope=build-${{ matrix.resolution }}
-      - uses: sigstore/cosign-installer@v4.1.2
+      - uses: sigstore/cosign-installer@v4.1.4
         if: github.event_name != 'pull_request'
       - name: Check and sign image index
         if: github.event_name != 'pull_request'
@@ -236,7 +236,7 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: sigstore/cosign-installer@v4.1.2
+      - uses: sigstore/cosign-installer@v4.1.4
       - name: Promote tested indexes and publish release
         env:
           GH_TOKEN: ${{ github.token }}
